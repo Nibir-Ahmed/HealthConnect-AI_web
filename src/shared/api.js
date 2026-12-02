@@ -45,6 +45,9 @@ const formatAuthError = (err) => {
   if (code === 'auth/popup-closed-by-user') {
     return 'Google Sign-In was cancelled.';
   }
+  if (code === 'auth/unauthorized-domain') {
+    return 'Google Sign-In is not authorized on this domain yet. Please add this domain in Firebase Console → Authentication → Settings → Authorized domains, or sign in with email and password.';
+  }
   return err.message || 'An authentication error occurred.';
 };
 
@@ -164,7 +167,7 @@ export const authApi = {
 
       return userData;
     } catch (err) {
-      throw new Error(formatAuthError(err));
+      throw new Error(formatAuthError(err), { cause: err });
     }
   },
 
@@ -231,7 +234,7 @@ export const authApi = {
 
       return userProfile;
     } catch (err) {
-      throw new Error(formatAuthError(err));
+      throw new Error(formatAuthError(err), { cause: err });
     }
   },
 

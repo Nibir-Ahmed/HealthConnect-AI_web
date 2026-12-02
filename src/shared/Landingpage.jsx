@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -53,6 +53,7 @@ const Landingpage = () => {
       {/* navbar */}
       <Navbar />
 
+      <main>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-linear-to-b from-emerald-50/40 via-white to-gray-50/50 border-b border-gray-100 min-h-[calc(100vh-4rem)] flex flex-col justify-between">
         {/* Centered Hero Content */}
@@ -75,10 +76,7 @@ const Landingpage = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 px-7 py-3 text-base font-semibold text-white rounded-full shadow-md shadow-emerald-700/20 transition-colors duration-200 hover:shadow-lg active:scale-[0.98] no-underline"
-              style={{ backgroundColor: '#4CAF82' }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#3d9a6e')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#4CAF82')}
+              className="inline-flex items-center gap-2 px-7 py-3 text-base font-semibold text-white rounded-full bg-[#1E7A6E] hover:bg-[#176359] shadow-md shadow-emerald-700/20 transition-colors duration-200 hover:shadow-lg active:scale-[0.98] no-underline"
             >
               Get Started Free
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -111,6 +109,7 @@ const Landingpage = () => {
 
       {/* Feature Section */}
       <section className="bg-linear-to-b from-gray-50/60 via-white to-gray-50/60 py-20 px-4 border-b border-gray-100">
+        <h2 className="sr-only">Key Features</h2>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1 */}
           <div className="bg-white rounded-2xl border border-gray-100/90 p-7 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center">
@@ -152,7 +151,7 @@ const Landingpage = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-14">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-              How HealthConnect Works
+              How HealthConnect AI Works
             </h2>
             <p className="text-sm sm:text-base text-gray-500">
               Three simple steps to get symptom guidance and connect with a doctor.
@@ -217,7 +216,7 @@ const Landingpage = () => {
                     />
                   )}
                   <div className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
+                    <div className="flex items-center justify-between text-xs text-gray-600 mb-2">
                       <span className="font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">
                         {blog.category || 'Health'}
                       </span>
@@ -229,8 +228,8 @@ const Landingpage = () => {
                     <p className="text-sm text-gray-500 line-clamp-3 mb-4 flex-1">
                       {blog.content}
                     </p>
-                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                      <span>{blog.author || 'HealthConnect Team'}</span>
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600">
+                      <span>{blog.author || 'HealthConnect AI Team'}</span>
                       <span className="font-semibold text-teal-700">Read article →</span>
                     </div>
                   </div>
@@ -264,7 +263,7 @@ const Landingpage = () => {
               </span>
               <span>{selectedBlog.readTime || '3 min read'}</span>
               <span>•</span>
-              <span>By {selectedBlog.author || 'HealthConnect Team'}</span>
+              <span>By {selectedBlog.author || 'HealthConnect AI Team'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
               {selectedBlog.title}
@@ -282,6 +281,7 @@ const Landingpage = () => {
           </div>
         </div>
       )}
+      </main>
 
       {/* Footer */}
       <Footer />

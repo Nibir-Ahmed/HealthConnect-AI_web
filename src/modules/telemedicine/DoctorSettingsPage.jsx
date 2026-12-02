@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../vault-auth/AuthContext';
 import db from '../../shared/db';
 import {

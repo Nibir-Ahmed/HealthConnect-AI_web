@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../vault-auth/AuthContext';
 import db from '../../shared/db';
@@ -35,7 +35,7 @@ const printPrescription = (rx) => {
     <html><head><title>Prescription - ${rx.patientName}</title></head>
     <body style="font-family:system-ui,sans-serif;padding:32px;color:#111827;max-width:680px;margin:0 auto;">
       <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:16px;margin-bottom:20px;">
-        <div><h2 style="margin:0;color:#0f766e;">HealthConnect Prescription</h2><p style="margin:4px 0 0;font-size:13px;color:#4b5563;">${rx.doctor?.name || 'Doctor'} — ${rx.doctor?.specialty || 'General Physician'}</p></div>
+        <div><h2 style="margin:0;color:#0f766e;">HealthConnect AI Prescription</h2><p style="margin:4px 0 0;font-size:13px;color:#4b5563;">${rx.doctor?.name || 'Doctor'} — ${rx.doctor?.specialty || 'General Physician'}</p></div>
         <div style="text-align:right;font-size:12px;color:#6b7280;"><div>ID: ${rx.id}</div><div>Date: ${new Date(rx.createdAt).toLocaleDateString()}</div></div>
       </div>
       <p style="font-size:14px;"><strong>Patient:</strong> ${rx.patientName}</p>

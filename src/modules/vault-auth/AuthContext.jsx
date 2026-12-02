@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { auth, firestore, googleProvider } from '../../shared/firebase';
 import { authApi } from '../../shared/api';
 import {
@@ -231,11 +231,16 @@ export const AuthProvider = ({ children }) => {
       }
       return userData;
     } catch (err) {
-      const msg = err.code === 'auth/popup-closed-by-user' 
-        ? 'Google Sign-In was cancelled.' 
-        : err.message || 'Google Sign-In failed.';
+      let msg;
+      if (err?.code === 'auth/popup-closed-by-user') {
+        msg = 'Google Sign-In was cancelled.';
+      } else if (err?.code === 'auth/unauthorized-domain') {
+        msg = 'Google Sign-In is not authorized on this domain yet. Please add this domain in Firebase Console → Authentication → Settings → Authorized domains, or sign in with email and password.';
+      } else {
+        msg = err?.message || 'Google Sign-In failed.';
+      }
       setError(msg);
-      throw new Error(msg);
+      throw new Error(msg, { cause: err });
     } finally {
       setLoading(false);
     }
@@ -307,6 +312,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

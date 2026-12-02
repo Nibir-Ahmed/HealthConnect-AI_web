@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../modules/vault-auth/AuthContext';
 import db from './db';
 import { HiOutlinePhone } from 'react-icons/hi';
@@ -19,7 +19,7 @@ const TopBar = () => {
       {/* Left: Role Context & Welcome */}
       <div className="flex items-center gap-2.5">
         <h2 className="text-sm sm:text-base font-bold text-gray-900 capitalize tracking-tight">
-          {role ? `${role} Portal` : 'HealthConnect'}
+          {role ? `${role} Portal` : 'HealthConnect AI'}
         </h2>
         <span className="hidden sm:inline-block text-xs text-gray-300">·</span>
         <p className="hidden sm:block text-xs text-gray-500">

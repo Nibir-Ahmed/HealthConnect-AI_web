@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { FcGoogle } from 'react-icons/fc';
 import { HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi';
+import { sendPasswordResetEmail } from 'firebase/auth';
 import sidePanelImg from '../../assets/Images/login_side_panel.jpg';
-import logoIcon from '../../assets/Images/logo_icon.jpg';
 import Navbar from '../../shared/Navbar';
 import Footer from '../../shared/Footer';
-
+import { auth } from '../../shared/firebase';
 import { useAuth } from '../vault-auth/AuthContext';
-import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
     const [role, setRole] = useState('Patient');
@@ -16,6 +15,7 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [formError, setFormError] = useState('');
+    const [resetMessage, setResetMessage] = useState('');
     const { login, googleLogin, loading } = useAuth();
     const navigate = useNavigate();
 
@@ -24,6 +24,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setFormError('');
+        setResetMessage('');
         try {
             const loggedInUser = await login(email, password, role);
             navigate(`/${loggedInUser.role}/dashboard`);
@@ -34,11 +35,28 @@ const Login = () => {
 
     const handleGoogleSignIn = async () => {
         setFormError('');
+        setResetMessage('');
         try {
             const loggedInUser = await googleLogin(role);
             navigate(`/${loggedInUser.role}/dashboard`);
         } catch (err) {
             setFormError(err.message || 'Google sign in failed.');
+        }
+    };
+
+    const handleForgotPassword = async () => {
+        setFormError('');
+        setResetMessage('');
+        const targetEmail = email.trim();
+        if (!targetEmail) {
+            setFormError('Please enter your email address above first so we can send a reset link.');
+            return;
+        }
+        try {
+            await sendPasswordResetEmail(auth, targetEmail);
+            setResetMessage(`Password reset link sent to ${targetEmail}. Check your inbox or spam folder.`);
+        } catch (err) {
+            setFormError(err?.message || 'Unable to send password reset email. Please verify your email address.');
         }
     };
 
@@ -51,7 +69,7 @@ const Login = () => {
             <main className="flex-1 flex flex-col md:flex-row border-b border-gray-100">
                 {/* Left Banner Panel */}
                 <div
-                    className="relative md:w-1/2 min-h-[440px] md:min-h-[640px] flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-cover bg-center text-white rounded-3xl overflow-hidden shadow-lg my-6 md:my-8 ml-6 md:ml-12"
+                    className="relative md:w-1/2 min-h-[440px] md:min-h-[640px] flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-cover bg-center text-white rounded-3xl overflow-hidden shadow-lg my-6 md:my-8 mx-6 md:mr-0 md:ml-12"
                     style={{ backgroundImage: `url(${sidePanelImg})` }}
                 >
 
@@ -72,7 +90,7 @@ const Login = () => {
 
                     {/* Disclaimer Note */}
                     <div className="relative z-10 text-xs text-emerald-100/80 pt-4">
-                        All data is encrypted and stored securely. HealthConnect is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+                        All data is encrypted and stored securely. HealthConnect AI is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
                     </div>
                 </div>
 
@@ -97,7 +115,7 @@ const Login = () => {
                                     type="button"
                                     onClick={() => setRole(item)}
                                     className={`flex-1 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer ${role === item
-                                            ? 'bg-[#3b8f72] text-white shadow-xs'
+                                            ? 'bg-[#247359] text-white shadow-xs'
                                             : 'text-gray-600 hover:text-gray-900'
                                         }`}
                                 >
@@ -113,14 +131,24 @@ const Login = () => {
                             </div>
                         )}
 
+                        {/* Password Reset Confirmation */}
+                        {resetMessage && (
+                            <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                                {resetMessage}
+                            </div>
+                        )}
+
                         {/* Form */}
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                     EMAIL
                                 </label>
                                 <input
+                                    id="login-email"
+                                    name="email"
                                     type="email"
+                                    autoComplete="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="you@example.com"
@@ -130,12 +158,15 @@ const Login = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                     PASSWORD
                                 </label>
                                 <div className="relative">
                                     <input
+                                        id="login-password"
+                                        name="password"
                                         type={showPassword ? 'text' : 'password'}
+                                        autoComplete="current-password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         placeholder="••••••••"
@@ -145,7 +176,7 @@ const Login = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none cursor-pointer rounded-lg"
                                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                                     >
                                         {showPassword ? (
@@ -160,8 +191,8 @@ const Login = () => {
                             <div className="flex items-center justify-between">
                                 <button
                                     type="button"
-                                    onClick={() => alert(`Password reset instructions will be sent to: ${email || 'your email'}`)}
-                                    className="text-xs sm:text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer bg-transparent border-0 p-0"
+                                    onClick={handleForgotPassword}
+                                    className="text-xs sm:text-sm font-medium text-emerald-700 hover:text-emerald-800 transition-colors cursor-pointer bg-transparent border-0 p-0"
                                 >
                                     Forgot password?
                                 </button>
@@ -170,7 +201,7 @@ const Login = () => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full py-3 bg-[#3b8f72] hover:bg-[#327a61] text-white font-medium rounded-xl text-sm shadow-sm transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                                className="w-full py-3 bg-[#247359] hover:bg-[#1d5f49] text-white font-medium rounded-xl text-sm shadow-sm transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-50"
                             >
                                 {loading ? 'Signing in...' : 'Sign in'}
                             </button>
@@ -181,7 +212,7 @@ const Login = () => {
                             <div className="absolute inset-0 flex items-center">
                                 <div className="w-full border-t border-gray-200" />
                             </div>
-                            <span className="relative bg-gray-50/50 px-3 text-xs text-gray-400">
+                            <span className="relative bg-gray-50/50 px-3 text-xs text-gray-500">
                                 or
                             </span>
                         </div>
@@ -199,11 +230,11 @@ const Login = () => {
                         </button>
 
                         {/* Register Footer Link */}
-                        <p className="text-center text-xs sm:text-sm text-gray-500 mt-6">
+                        <p className="text-center text-xs sm:text-sm text-gray-600 mt-6">
                             Don't have an account?{' '}
                             <Link
                                 to="/register"
-                                className="font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
+                                className="font-medium text-emerald-700 hover:text-emerald-800 transition-colors"
                             >
                                 Register
                             </Link>

@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import db from '../../shared/db';
 import {
-  HiOutlineNewspaper,
   HiOutlinePlus,
   HiOutlineTrash,
   HiOutlinePencilAlt,
@@ -37,7 +36,7 @@ const BlogManagerPage = () => {
     setCategory('Cardiology');
     setContent('');
     setReadTime('4 min read');
-    setAuthor('HealthConnect Editorial Board');
+    setAuthor('HealthConnect AI Editorial Board');
     setImage(DEFAULT_BLOG_COVER);
     setShowEditor(true);
   };

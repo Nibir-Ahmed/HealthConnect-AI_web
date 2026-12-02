@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../vault-auth/AuthContext';
 import db, { isDoctorActive } from '../../shared/db';
@@ -301,7 +301,7 @@ const ChatPage = () => {
                 />
                 <h4 className="font-bold text-gray-900 text-base">{activeThread.doctorName}</h4>
                 <p className="text-xs text-gray-500">
-                  {activeThread.doctorSpecialty} • Verified HealthConnect Physician
+                  {activeThread.doctorSpecialty} • Verified HealthConnect AI Physician
                 </p>
               </div>
 

@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import db from '../../shared/db';
 import {
-  HiOutlineCog,
-  HiOutlineShieldCheck,
   HiOutlineExclamation,
   HiOutlineSave,
   HiOutlineCheckCircle,
@@ -10,7 +8,7 @@ import {
 } from 'react-icons/hi';
 
 const AdminSettingsPage = () => {
-  const [config, setConfig] = useState(() => db.get('system_config'));
+  const [, setConfig] = useState(() => db.get('system_config'));
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [emergencyPhone, setEmergencyPhone] = useState('999');
   const [announcementText, setAnnouncementText] = useState('');
@@ -72,7 +70,7 @@ const AdminSettingsPage = () => {
           <div>
             <h4 className="font-extrabold text-sm">Maintenance Mode is Live</h4>
             <p className="text-xs text-red-800 leading-relaxed mt-1">
-              All non-admin users (Patients and Doctors) will be greeted by a full-screen maintenance lockout interceptor per HealthConnect security policy.
+              All non-admin users (Patients and Doctors) will be greeted by a full-screen maintenance lockout interceptor per HealthConnect AI security policy.
             </p>
           </div>
         </div>

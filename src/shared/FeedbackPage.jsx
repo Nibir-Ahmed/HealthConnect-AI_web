@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../modules/vault-auth/AuthContext';
 import db from './db';
 import Navbar from './Navbar';
@@ -85,7 +85,7 @@ const FeedbackPage = ({ standalone = false }) => {
       <div>
         <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">Report a Problem or Feedback</h1>
         <p className="text-xs sm:text-sm text-gray-500 mt-1">
-          Let the HealthConnect team know about any issue, bug, or suggestion.
+          Let the HealthConnect AI team know about any issue, bug, or suggestion.
         </p>
       </div>
 
@@ -107,11 +107,14 @@ const FeedbackPage = ({ standalone = false }) => {
         {!user && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+              <label htmlFor="feedback-name" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                 Your Name *
               </label>
               <input
+                id="feedback-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 value={reporterName}
                 maxLength={100}
                 onChange={(e) => setReporterName(e.target.value)}
@@ -121,11 +124,14 @@ const FeedbackPage = ({ standalone = false }) => {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+              <label htmlFor="feedback-email" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
                 Email Address *
               </label>
               <input
+                id="feedback-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 value={reporterEmail}
                 maxLength={150}
                 onChange={(e) => setReporterEmail(e.target.value)}
@@ -139,10 +145,12 @@ const FeedbackPage = ({ standalone = false }) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+            <label htmlFor="feedback-category" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
               Category
             </label>
             <select
+              id="feedback-category"
+              name="category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-primary"
@@ -153,10 +161,12 @@ const FeedbackPage = ({ standalone = false }) => {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+            <label htmlFor="feedback-priority" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
               Priority
             </label>
             <select
+              id="feedback-priority"
+              name="priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
               className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-primary"
@@ -169,10 +179,12 @@ const FeedbackPage = ({ standalone = false }) => {
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label htmlFor="feedback-subject" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
             Subject *
           </label>
           <input
+            id="feedback-subject"
+            name="subject"
             type="text"
             value={subject}
             maxLength={120}
@@ -184,10 +196,12 @@ const FeedbackPage = ({ standalone = false }) => {
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
+          <label htmlFor="feedback-description" className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">
             Details *
           </label>
           <textarea
+            id="feedback-description"
+            name="description"
             rows={4}
             value={description}
             maxLength={1000}

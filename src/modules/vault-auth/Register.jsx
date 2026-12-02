@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FcGoogle } from 'react-icons/fc';
 import { HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi';
@@ -94,7 +94,7 @@ const Register = () => {
             <main className="flex-1 flex flex-col md:flex-row border-b border-gray-100">
                 {/* Left Banner Panel */}
                 <div
-                    className="relative md:w-1/2 min-h-[440px] md:min-h-[640px] flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-cover bg-center text-white rounded-3xl overflow-hidden shadow-lg my-6 md:my-8 ml-6 md:ml-12"
+                    className="relative md:w-1/2 min-h-[440px] md:min-h-[640px] flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-cover bg-center text-white rounded-3xl overflow-hidden shadow-lg my-6 md:my-8 mx-6 md:mr-0 md:ml-12"
                     style={{ backgroundImage: `url(${sidePanelImg})` }}
                 >
                     {/* Soft dark teal overlay for contrast */}
@@ -114,7 +114,7 @@ const Register = () => {
 
                     {/* Disclaimer Note */}
                     <div className="relative z-10 text-xs text-emerald-100/80 pt-4">
-                        All data is encrypted and stored securely. HealthConnect is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
+                        All data is encrypted and stored securely. HealthConnect AI is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
                     </div>
                 </div>
 
@@ -140,7 +140,7 @@ const Register = () => {
                                     onClick={() => setRole(item)}
                                     className={`flex-1 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer ${
                                         role === item
-                                            ? 'bg-[#3b8f72] text-white shadow-xs'
+                                            ? 'bg-[#247359] text-white shadow-xs'
                                             : 'text-gray-600 hover:text-gray-900'
                                     }`}
                                 >
@@ -160,11 +160,14 @@ const Register = () => {
                         <form onSubmit={handleSubmit} className="space-y-4">
                             {/* Full Name */}
                             <div>
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                <label htmlFor="register-name" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                     {role === 'Doctor' ? 'DOCTOR FULL NAME' : 'FULL NAME'}
                                 </label>
                                 <input
+                                    id="register-name"
+                                    name="name"
                                     type="text"
+                                    autoComplete="name"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder={role === 'Doctor' ? 'Dr. Sarah Ahmed' : 'Nibir Ahmed'}
@@ -175,11 +178,14 @@ const Register = () => {
 
                             {/* Email */}
                             <div>
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                <label htmlFor="register-email" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                     {role === 'Admin' ? 'OFFICIAL WORK EMAIL' : 'EMAIL'}
                                 </label>
                                 <input
+                                    id="register-email"
+                                    name="email"
                                     type="email"
+                                    autoComplete="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder={role === 'Admin' ? 'admin@hospital.org' : 'nibir@example.com'}
@@ -192,11 +198,14 @@ const Register = () => {
                             {role === 'Patient' && (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                        <label htmlFor="register-phone" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                             PHONE NUMBER
                                         </label>
                                         <input
+                                            id="register-phone"
+                                            name="phone"
                                             type="tel"
+                                            autoComplete="tel"
                                             value={phone}
                                             onChange={(e) => setPhone(e.target.value)}
                                             placeholder="+880 1700-000000"
@@ -204,10 +213,12 @@ const Register = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                        <label htmlFor="register-gender" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                             GENDER
                                         </label>
                                         <select
+                                            id="register-gender"
+                                            name="gender"
                                             value={gender}
                                             onChange={(e) => setGender(e.target.value)}
                                             className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
@@ -225,10 +236,12 @@ const Register = () => {
                                 <>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
-                                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                            <label htmlFor="register-bmdc" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                                 LICENSE / BMDC NO.
                                             </label>
                                             <input
+                                                id="register-bmdc"
+                                                name="bmdcNumber"
                                                 type="text"
                                                 value={bmdcNumber}
                                                 onChange={(e) => setBmdcNumber(e.target.value)}
@@ -238,10 +251,12 @@ const Register = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                            <label htmlFor="register-specialty" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                                 SPECIALTY
                                             </label>
                                             <input
+                                                id="register-specialty"
+                                                name="specialty"
                                                 type="text"
                                                 value={specialty}
                                                 onChange={(e) => setSpecialty(e.target.value)}
@@ -252,10 +267,12 @@ const Register = () => {
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                        <label htmlFor="register-hospital" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                             HOSPITAL / CLINIC
                                         </label>
                                         <input
+                                            id="register-hospital"
+                                            name="hospital"
                                             type="text"
                                             value={hospital}
                                             onChange={(e) => setHospital(e.target.value)}
@@ -271,10 +288,12 @@ const Register = () => {
                                 <>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
-                                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                            <label htmlFor="register-employee-id" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                                 EMPLOYEE ID
                                             </label>
                                             <input
+                                                id="register-employee-id"
+                                                name="employeeId"
                                                 type="text"
                                                 value={employeeId}
                                                 onChange={(e) => setEmployeeId(e.target.value)}
@@ -284,10 +303,12 @@ const Register = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                            <label htmlFor="register-department" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                                 DEPARTMENT
                                             </label>
                                             <input
+                                                id="register-department"
+                                                name="department"
                                                 type="text"
                                                 value={department}
                                                 onChange={(e) => setDepartment(e.target.value)}
@@ -298,12 +319,15 @@ const Register = () => {
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                        <label htmlFor="register-admin-key" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                             ADMIN AUTHORIZATION KEY
                                         </label>
                                         <div className="relative">
                                             <input
+                                                id="register-admin-key"
+                                                name="adminAccessKey"
                                                 type={showAdminKey ? 'text' : 'password'}
+                                                autoComplete="off"
                                                 value={adminAccessKey}
                                                 onChange={(e) => setAdminAccessKey(e.target.value)}
                                                 placeholder="••••••••••••"
@@ -313,7 +337,7 @@ const Register = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => setShowAdminKey(!showAdminKey)}
-                                                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
+                                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none cursor-pointer rounded-lg"
                                                 aria-label={showAdminKey ? 'Hide key' : 'Show key'}
                                             >
                                                 {showAdminKey ? (
@@ -330,12 +354,15 @@ const Register = () => {
                             {/* Password & Confirm Password */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                    <label htmlFor="register-password" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                         PASSWORD
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id="register-password"
+                                            name="password"
                                             type={showPassword ? 'text' : 'password'}
+                                            autoComplete="new-password"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             placeholder="••••••••"
@@ -345,7 +372,7 @@ const Register = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none cursor-pointer rounded-lg"
                                             aria-label={showPassword ? 'Hide password' : 'Show password'}
                                         >
                                             {showPassword ? (
@@ -357,12 +384,15 @@ const Register = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                                    <label htmlFor="register-confirm-password" className="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">
                                         CONFIRM
                                     </label>
                                     <div className="relative">
                                         <input
+                                            id="register-confirm-password"
+                                            name="confirmPassword"
                                             type={showConfirmPassword ? 'text' : 'password'}
+                                            autoComplete="new-password"
                                             value={confirmPassword}
                                             onChange={(e) => setConfirmPassword(e.target.value)}
                                             placeholder="••••••••"
@@ -372,7 +402,7 @@ const Register = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none cursor-pointer rounded-lg"
                                             aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                                         >
                                             {showConfirmPassword ? (
@@ -387,7 +417,7 @@ const Register = () => {
 
                             <button
                                 type="submit"
-                                className="w-full py-3 bg-[#3b8f72] hover:bg-[#327a61] text-white font-medium rounded-xl text-sm shadow-sm transition-all duration-200 active:scale-[0.99] cursor-pointer mt-2"
+                                className="w-full py-3 bg-[#247359] hover:bg-[#1d5f49] text-white font-medium rounded-xl text-sm shadow-sm transition-all duration-200 active:scale-[0.99] cursor-pointer mt-2"
                             >
                                 Register as {role}
                             </button>
@@ -400,7 +430,7 @@ const Register = () => {
                                     <div className="absolute inset-0 flex items-center">
                                         <div className="w-full border-t border-gray-200" />
                                     </div>
-                                    <span className="relative bg-gray-50/50 px-3 text-xs text-gray-400">
+                                    <span className="relative bg-gray-50/50 px-3 text-xs text-gray-500">
                                         or
                                     </span>
                                 </div>
@@ -418,11 +448,11 @@ const Register = () => {
                         )}
 
                         {/* Sign in Footer Link */}
-                        <p className="text-center text-xs sm:text-sm text-gray-500 mt-6">
+                        <p className="text-center text-xs sm:text-sm text-gray-600 mt-6">
                             Already have an account?{' '}
                             <Link
                                 to="/login"
-                                className="font-medium text-emerald-600 hover:text-emerald-700 transition-colors"
+                                className="font-medium text-emerald-700 hover:text-emerald-800 transition-colors"
                             >
                                 Sign in
                             </Link>

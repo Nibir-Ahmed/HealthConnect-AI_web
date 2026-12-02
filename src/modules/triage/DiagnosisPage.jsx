@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../vault-auth/AuthContext';
 import {
@@ -37,7 +37,7 @@ const INITIAL_MESSAGES = [
   {
     id: 'msg_welcome',
     sender: 'assistant',
-    text: "Hi! Welcome to HealthConnect's Symptom Checker. You can describe how you're feeling in English, Banglish, or Bengali. We'll try to help you understand your symptoms and suggest what to do next. How are you feeling today?",
+    text: "Hi! Welcome to HealthConnect AI's Symptom Checker. You can describe how you're feeling in English, Banglish, or Bengali. We'll try to help you understand your symptoms and suggest what to do next. How are you feeling today?",
     time: 'Just now',
     isEmergency: false,
   },
@@ -64,18 +64,23 @@ const DiagnosisPage = () => {
   });
   const [input, setInput] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [emergencyActive, setEmergencyActive] = useState(false);
+  const [emergencyActive, setEmergencyActive] = useState(() =>
+    messages.some((m) => m.isEmergency)
+  );
   const [savedVaultId, setSavedVaultId] = useState(null);
   const messagesEndRef = useRef(null);
+  const msgCounterRef = useRef(0);
+
+  const nextMsgId = (prefix) => {
+    msgCounterRef.current += 1;
+    return `${prefix}_${msgCounterRef.current}`;
+  };
 
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(messages));
     } catch {
       // ignore storage errors
-    }
-    if (messages.some((m) => m.isEmergency)) {
-      setEmergencyActive(true);
     }
   }, [messages, storageKey]);
 
@@ -96,7 +101,7 @@ const DiagnosisPage = () => {
     }
 
     const userMessage = {
-      id: `usr_${Date.now()}`,
+      id: nextMsgId('usr'),
       sender: 'user',
       text: messageContent,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -115,7 +120,7 @@ const DiagnosisPage = () => {
       }
 
       const triageMessage = {
-        id: `asst_${Date.now()}`,
+        id: nextMsgId('asst'),
         sender: 'assistant',
         text: triageResult.clinicalAssessment,
         isEmergency: triageResult.isEmergency,
@@ -133,7 +138,7 @@ const DiagnosisPage = () => {
     } catch (err) {
       console.error('Triage error:', err);
       const errorMessage = {
-        id: `asst_${Date.now()}`,
+        id: nextMsgId('asst'),
         sender: 'assistant',
         text: 'Unable to check your symptoms at the moment. Please try again or consult a doctor directly.',
         isEmergency: false,
@@ -154,7 +159,7 @@ const DiagnosisPage = () => {
         title: `Symptom Check: ${msg.suggestedSpecialty || 'General'}`,
         category: 'Symptom Assessment',
         date: new Date().toISOString().split('T')[0],
-        doctor: 'HealthConnect Care Team',
+        doctor: 'HealthConnect AI Care Team',
         facility: 'Online Consultation',
         notes: humanizeMessageText(msg.text),
         urgencyLevel: msg.urgencyLevel,

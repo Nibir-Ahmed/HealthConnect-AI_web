@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../vault-auth/AuthContext';
 import db from '../../shared/db';
 import logoIcon from '../../assets/Images/logo_icon.jpg';
@@ -89,7 +89,7 @@ const ProfilePage = () => {
             <img src={logoIcon} alt="Logo" className="w-10 h-10 rounded-full object-cover" />
             <div>
               <h2 className="font-extrabold text-gray-900 text-lg tracking-tight">
-                HealthConnect Emergency Medical ID
+                HealthConnect AI Emergency Medical ID
               </h2>
               <p className="text-[11px] text-gray-500 uppercase tracking-wider font-semibold">
                 Patient UID: {user?.id}

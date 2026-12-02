@@ -1,5 +1,5 @@
 /**
- * HealthConnect Symptom Checker Service
+ * HealthConnect AI Symptom Checker Service
  * 
  * Handles symptom analysis using local datasets and Groq API fallback.
  */
@@ -198,7 +198,7 @@ export async function evaluateSymptomsWithAI(symptomText) {
       `- ${c.name} (${c.bengaliName}): Category=${c.triageCategory}, Score=${c.severityScore}/7, Specialty=${c.suggestedSpecialty}. Precautions: ${c.precautions.join('; ')}`
     ).join('\n');
 
-    const systemPrompt = `You are a caring, experienced medical triage coordinator at HealthConnect.
+    const systemPrompt = `You are a caring, experienced medical triage coordinator at HealthConnect AI.
 You help patients understand their symptoms across English, Banglish (e.g. "amar 2 din dhore matha batha r jor"), and Bengali script.
 Write in warm, natural, conversational plain text like a real human clinician speaking to a patient.
 STRICT FORMATTING RULE: Never use asterisks (* or **), markdown headers (#), or robotic bullet labels like "Initial Assessment:" or "Urgency Level:". Write 2 short, natural paragraphs in plain text.

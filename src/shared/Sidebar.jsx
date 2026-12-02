@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../modules/vault-auth/AuthContext';
 import logoIcon from '../assets/Images/logo_icon.jpg';
@@ -69,15 +68,15 @@ const Sidebar = () => {
         <Link
           to="/"
           className="flex items-center gap-2.5 no-underline hover:opacity-85 transition-opacity min-w-0"
-          title="Return to HealthConnect Home"
+          title="Return to HealthConnect AI Home"
         >
           <img
             src={logoIcon}
-            alt="HealthConnect Logo"
+            alt="HealthConnect AI Logo"
             className="w-8 h-8 rounded-full object-cover shrink-0"
           />
           <span className="font-extrabold text-gray-900 tracking-tight text-sm truncate">
-            HealthConnect
+            HealthConnect AI
           </span>
         </Link>
         <span className="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#2A9D8F] shrink-0 border border-teal-200 ml-2">

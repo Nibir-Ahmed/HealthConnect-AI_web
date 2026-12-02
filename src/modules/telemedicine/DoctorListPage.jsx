@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import db, { isDoctorActive } from '../../shared/db';
 import {
@@ -26,13 +26,15 @@ const DoctorListPage = () => {
   const urlSpecialty = searchParams.get('specialty');
   const [doctors, setDoctors] = useState([]);
   const [selectedSpecialty, setSelectedSpecialty] = useState(urlSpecialty || 'All');
+  const [prevUrlSpecialty, setPrevUrlSpecialty] = useState(urlSpecialty);
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
+  if (urlSpecialty !== prevUrlSpecialty) {
+    setPrevUrlSpecialty(urlSpecialty);
     if (urlSpecialty) {
       setSelectedSpecialty(urlSpecialty);
     }
-  }, [urlSpecialty]);
+  }
 
   useEffect(() => {
     // Only verified doctors are listed for booking

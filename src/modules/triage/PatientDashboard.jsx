@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../vault-auth/AuthContext';
 import db from '../../shared/db';
@@ -264,7 +264,7 @@ const Dashboard = () => {
               Safety Notice
             </p>
             <p>
-              HealthConnect helps you check symptoms and talk to doctors online. In emergencies, call 999 or go to the nearest hospital.
+              HealthConnect AI helps you check symptoms and talk to doctors online. In emergencies, call 999 or go to the nearest hospital.
             </p>
           </div>
         </div>

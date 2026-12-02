@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import db from '../../shared/db';
 import { HiOutlineTrash, HiOutlineExclamationCircle } from 'react-icons/hi';
 

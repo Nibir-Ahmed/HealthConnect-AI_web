@@ -1,12 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import db from '../../shared/db';
 import { auth, firestore } from '../../shared/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc as fsDoc, setDoc } from 'firebase/firestore';
 import {
-  HiOutlineShieldCheck,
   HiOutlineCheck,
-  HiOutlineX,
   HiOutlineSearch,
   HiOutlinePencilAlt,
   HiOutlineTrash,
@@ -78,7 +76,7 @@ const DoctorVerificationPage = () => {
             rating: 5.0,
             reviews: 0,
             consultationFee: Number(u.consultationFee) || 500,
-            bio: u.bio || 'Qualified medical practitioner on HealthConnect.',
+            bio: u.bio || 'Qualified medical practitioner on HealthConnect AI.',
             isVerified: Boolean(u.isVerified),
             isOnline: false,
             availability: ['09:00 AM', '11:00 AM', '02:00 PM', '04:00 PM'],

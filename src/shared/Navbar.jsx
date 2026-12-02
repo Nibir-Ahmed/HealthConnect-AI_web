@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../modules/vault-auth/AuthContext';
 import logoIcon from '../assets/Images/logo_icon.jpg';
@@ -21,11 +20,11 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-2.5 no-underline">
             <img
               src={logoIcon}
-              alt="HealthConnect logo"
+              alt="HealthConnect AI logo"
               className="h-9 w-9 rounded-full object-cover"
             />
             <span className="text-lg font-semibold text-gray-900 tracking-tight">
-              HealthConnect
+              HealthConnect AI
             </span>
           </Link>
 
@@ -48,8 +47,7 @@ const Navbar = () => {
                 </button>
                 <Link
                   to={portalPath}
-                  className="inline-flex items-center px-4 py-2 text-sm font-bold text-white rounded-full transition-colors duration-200 hover:shadow-md active:scale-[0.98]"
-                  style={{ backgroundColor: '#2A9D8F' }}
+                  className="inline-flex items-center px-4 py-2 text-sm font-bold text-white rounded-full bg-[#1E7A6E] hover:bg-[#176359] transition-colors duration-200 hover:shadow-md active:scale-[0.98]"
                 >
                   Go to {role ? `${role.charAt(0).toUpperCase() + role.slice(1)} Portal` : 'Portal'}
                 </Link>
@@ -64,8 +62,7 @@ const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center px-5 py-2 text-sm font-medium text-white rounded-full transition-colors duration-200 hover:shadow-md active:scale-[0.98]"
-                  style={{ backgroundColor: '#2A9D8F' }}
+                  className="inline-flex items-center px-5 py-2 text-sm font-medium text-white rounded-full bg-[#1E7A6E] hover:bg-[#176359] transition-colors duration-200 hover:shadow-md active:scale-[0.98]"
                 >
                   Get Started
                 </Link>

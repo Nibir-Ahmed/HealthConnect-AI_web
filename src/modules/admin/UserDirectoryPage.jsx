@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import db from '../../shared/db';
 import {
-  HiOutlineUsers,
   HiOutlineSearch,
-  HiOutlineShieldCheck,
   HiOutlineCheckCircle,
 } from 'react-icons/hi';
 import { resolveAvatar } from '../../shared/avatar';

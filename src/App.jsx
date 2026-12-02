@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './modules/vault-auth/AuthContext';
 import db from './shared/db';
@@ -6,30 +6,30 @@ import logoIcon from './assets/Images/logo_icon.jpg';
 import { HiOutlineExclamation, HiOutlinePhone } from 'react-icons/hi';
 
 const ROUTE_TITLES = {
-  '/': 'Home | HealthConnect',
-  '/login': 'Log In | HealthConnect',
-  '/register': 'Create Account | HealthConnect',
-  '/feedback': 'Report Issue | HealthConnect',
-  '/patient/dashboard': 'Patient Dashboard | HealthConnect',
-  '/patient/diagnosis': 'Symptom Checker | HealthConnect',
-  '/patient/doctors': 'Find Doctors | HealthConnect',
-  '/patient/appointments': 'My Appointments | HealthConnect',
-  '/patient/chat': 'Chat with Doctor | HealthConnect',
-  '/patient/vault': 'Medical Records | HealthConnect',
-  '/patient/profile': 'Emergency Medical Card | HealthConnect',
-  '/patient/feedback': 'Report Issue | HealthConnect',
-  '/doctor/dashboard': 'Doctor Dashboard | HealthConnect',
-  '/doctor/appointments': 'Appointments Queue | HealthConnect',
-  '/doctor/chat': 'Patient Consultations | HealthConnect',
-  '/doctor/prescriptions': 'Write Prescription | HealthConnect',
-  '/doctor/settings': 'Practice Settings | HealthConnect',
-  '/doctor/feedback': 'Report Issue | HealthConnect',
-  '/admin/dashboard': 'Admin Dashboard | HealthConnect',
-  '/admin/verifications': 'Doctor Verification | HealthConnect',
-  '/admin/users': 'User Directory | HealthConnect',
-  '/admin/blogs': 'Blog Manager | HealthConnect',
-  '/admin/reports': 'Problem Reports | HealthConnect',
-  '/admin/settings': 'System Settings | HealthConnect',
+  '/': 'Home | HealthConnect AI',
+  '/login': 'Log In | HealthConnect AI',
+  '/register': 'Create Account | HealthConnect AI',
+  '/feedback': 'Report Issue | HealthConnect AI',
+  '/patient/dashboard': 'Patient Dashboard | HealthConnect AI',
+  '/patient/diagnosis': 'Symptom Checker | HealthConnect AI',
+  '/patient/doctors': 'Find Doctors | HealthConnect AI',
+  '/patient/appointments': 'My Appointments | HealthConnect AI',
+  '/patient/chat': 'Chat with Doctor | HealthConnect AI',
+  '/patient/vault': 'Medical Records | HealthConnect AI',
+  '/patient/profile': 'Emergency Medical Card | HealthConnect AI',
+  '/patient/feedback': 'Report Issue | HealthConnect AI',
+  '/doctor/dashboard': 'Doctor Dashboard | HealthConnect AI',
+  '/doctor/appointments': 'Appointments Queue | HealthConnect AI',
+  '/doctor/chat': 'Patient Consultations | HealthConnect AI',
+  '/doctor/prescriptions': 'Write Prescription | HealthConnect AI',
+  '/doctor/settings': 'Practice Settings | HealthConnect AI',
+  '/doctor/feedback': 'Report Issue | HealthConnect AI',
+  '/admin/dashboard': 'Admin Dashboard | HealthConnect AI',
+  '/admin/verifications': 'Doctor Verification | HealthConnect AI',
+  '/admin/users': 'User Directory | HealthConnect AI',
+  '/admin/blogs': 'Blog Manager | HealthConnect AI',
+  '/admin/reports': 'Problem Reports | HealthConnect AI',
+  '/admin/settings': 'System Settings | HealthConnect AI',
 };
 
 const PageMetaUpdater = () => {
@@ -38,10 +38,10 @@ const PageMetaUpdater = () => {
   useEffect(() => {
     let title = ROUTE_TITLES[pathname];
     if (!title) {
-      if (pathname.startsWith('/patient/doctors/')) title = 'Doctor Profile | HealthConnect';
-      else if (pathname.startsWith('/patient/chat/')) title = 'Chat with Doctor | HealthConnect';
-      else if (pathname.startsWith('/doctor/chat/')) title = 'Patient Consultation | HealthConnect';
-      else title = 'HealthConnect';
+      if (pathname.startsWith('/patient/doctors/')) title = 'Doctor Profile | HealthConnect AI';
+      else if (pathname.startsWith('/patient/chat/')) title = 'Chat with Doctor | HealthConnect AI';
+      else if (pathname.startsWith('/doctor/chat/')) title = 'Patient Consultation | HealthConnect AI';
+      else title = 'HealthConnect AI';
     }
     document.title = title;
 
@@ -77,7 +77,7 @@ const MaintenanceBanner = () => {
         </div>
         <h1 className="text-3xl font-bold mb-2">Platform Under Scheduled Maintenance</h1>
         <p className="text-slate-300 max-w-md mb-6">
-          HealthConnect is currently undergoing scheduled maintenance. We will be back online shortly.
+          HealthConnect AI is currently undergoing scheduled maintenance. We will be back online shortly.
         </p>
         <div className="p-4 rounded-xl bg-slate-800 border border-slate-700 max-w-sm w-full">
           <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">
