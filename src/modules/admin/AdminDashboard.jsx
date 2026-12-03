@@ -39,8 +39,8 @@ const AdminDashboard = () => {
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Maintenance Mode Alert Banner */}
       {config?.maintenanceMode && (
-        <div className="p-4 rounded-2xl bg-red-600 text-white shadow-md flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="p-4 rounded-2xl bg-red-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="text-xl"><HiOutlineExclamation className="w-6 h-6" /></span>
             <div>
               <p className="font-extrabold text-sm">System Maintenance Mode is Currently ACTIVE</p>
@@ -70,7 +70,7 @@ const AdminDashboard = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/admin/verifications"
             className="px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-md transition-all"

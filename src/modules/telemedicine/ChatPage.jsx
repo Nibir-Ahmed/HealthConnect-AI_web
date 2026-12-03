@@ -13,6 +13,7 @@ import {
   HiOutlineChatAlt2,
   HiOutlineCheckCircle,
   HiOutlineDownload,
+  HiOutlineArrowLeft,
 } from 'react-icons/hi';
 import FilePreviewModal from '../../shared/FilePreviewModal';
 import { getPersistentDataUrl, downloadAttachment } from '../../shared/fileUtils';
@@ -29,6 +30,7 @@ const ChatPage = () => {
   const [userRecords, setUserRecords] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [previewFile, setPreviewFile] = useState(null);
+  const [mobileShowThread, setMobileShowThread] = useState(Boolean(id));
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -179,9 +181,13 @@ const ChatPage = () => {
     : null;
 
   return (
-    <div className="max-w-5xl mx-auto h-[calc(100vh-8rem)] flex bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden">
+    <div className="max-w-5xl mx-auto h-[calc(100dvh-10.5rem)] md:h-[calc(100vh-8rem)] flex bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden">
       {/* Left Sidebar: Doctor Threads */}
-      <div className="w-80 border-r border-gray-100 flex flex-col shrink-0 sm:flex bg-white">
+      <div
+        className={`${
+          mobileShowThread ? 'hidden md:flex' : 'flex'
+        } w-full md:w-80 border-r border-gray-100 flex-col shrink-0 bg-white`}
+      >
         <div className="p-4 pb-3 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-extrabold text-gray-900 text-xl tracking-tight">Chats</h2>
@@ -224,7 +230,10 @@ const ChatPage = () => {
                 <button
                   key={thread.key}
                   type="button"
-                  onClick={() => setActiveAppointment(thread.primaryAppointment)}
+                  onClick={() => {
+                    setActiveAppointment(thread.primaryAppointment);
+                    setMobileShowThread(true);
+                  }}
                   className={`w-full p-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer ${
                     isSelected ? 'bg-[#E7F3FF]/70' : 'hover:bg-gray-100/80'
                   }`}
@@ -266,17 +275,29 @@ const ChatPage = () => {
       </div>
 
       {/* Main Messenger Stream */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white">
+      <div
+        className={`${
+          mobileShowThread ? 'flex' : 'hidden md:flex'
+        } flex-1 flex-col min-w-0 bg-white`}
+      >
         {activeThread ? (
           <>
             {/* Top Messenger Header */}
-            <div className="h-16 px-5 border-b border-gray-100 flex items-center justify-between shrink-0 bg-white/95 backdrop-blur-xs">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="h-16 px-3 sm:px-5 border-b border-gray-100 flex items-center justify-between gap-2 shrink-0 bg-white/95 backdrop-blur-xs">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileShowThread(false)}
+                  aria-label="Back to chats list"
+                  className="md:hidden p-2 -ml-1 rounded-xl text-gray-600 hover:bg-gray-100 cursor-pointer shrink-0"
+                >
+                  <HiOutlineArrowLeft className="w-5 h-5" />
+                </button>
                 <div className="shrink-0">
                   <img
                     src={activeThread.doctorAvatar}
                     alt={activeThread.doctorName}
-                    className="w-10 h-10 rounded-full object-cover border border-gray-100"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-gray-100"
                   />
                 </div>
                 <div className="min-w-0">
@@ -293,7 +314,7 @@ const ChatPage = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-2 shrink-0">
                 <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#F0F2F5] text-gray-700">
                   {activeThread.primaryAppointment.date} • {activeThread.primaryAppointment.time}
                 </span>

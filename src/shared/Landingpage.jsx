@@ -55,11 +55,11 @@ const Landingpage = () => {
 
       <main>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-linear-to-b from-emerald-50/40 via-white to-gray-50/50 border-b border-gray-100 min-h-[calc(100vh-4rem)] flex flex-col justify-between">
+      <section className="relative overflow-hidden bg-linear-to-b from-emerald-50/40 via-white to-gray-50/50 border-b border-gray-100 min-h-[calc(100dvh-4rem)] flex flex-col justify-between">
         {/* Centered Hero Content */}
-        <div className="relative flex-1 max-w-4xl mx-auto px-4 flex flex-col items-center justify-center text-center">
+        <div className="relative flex-1 max-w-4xl mx-auto px-5 py-12 sm:py-16 flex flex-col items-center justify-center text-center">
           {/* Heading */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-gray-900 mb-6 text-center">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-gray-900 mb-5 sm:mb-6 text-center">
             Your Health,{' '}
             <span className="text-[#1A8A6E]">
               Simplified
@@ -67,16 +67,16 @@ const Landingpage = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed text-center">
+          <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed text-center">
             Check your symptoms, talk to real doctors online, and keep all your
             medical records in one place.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 px-7 py-3 text-base font-semibold text-white rounded-full bg-[#1E7A6E] hover:bg-[#176359] shadow-md shadow-emerald-700/20 transition-colors duration-200 hover:shadow-lg active:scale-[0.98] no-underline"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 sm:py-3 text-base font-semibold text-white rounded-full bg-[#1E7A6E] hover:bg-[#176359] shadow-md shadow-emerald-700/20 transition-colors duration-200 hover:shadow-lg active:scale-[0.98] no-underline"
             >
               Get Started Free
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -86,7 +86,7 @@ const Landingpage = () => {
 
             <Link
               to="/login"
-              className="inline-flex items-center px-7 py-3 text-base font-semibold text-gray-700 bg-white rounded-full border border-gray-200 shadow-sm transition-colors duration-200 hover:border-gray-300 hover:shadow active:scale-[0.98] no-underline"
+              className="inline-flex items-center justify-center px-7 py-3.5 sm:py-3 text-base font-semibold text-gray-700 bg-white rounded-full border border-gray-200 shadow-sm transition-colors duration-200 hover:border-gray-300 hover:shadow active:scale-[0.98] no-underline"
             >
               I'm a Doctor
             </Link>
@@ -108,7 +108,7 @@ const Landingpage = () => {
       </section>
 
       {/* Feature Section */}
-      <section className="bg-linear-to-b from-gray-50/60 via-white to-gray-50/60 py-20 px-4 border-b border-gray-100">
+      <section className="bg-linear-to-b from-gray-50/60 via-white to-gray-50/60 py-14 sm:py-20 px-4 border-b border-gray-100">
         <h2 className="sr-only">Key Features</h2>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1 */}
@@ -147,7 +147,7 @@ const Landingpage = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="bg-white py-20 px-4 border-b border-gray-100">
+      <section className="bg-white py-14 sm:py-20 px-4 border-b border-gray-100">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-14">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
@@ -183,7 +183,7 @@ const Landingpage = () => {
       </section>
 
       {/* Latest Health Articles Section */}
-      <section className="bg-gray-50/50 py-20 px-4 border-b border-gray-100">
+      <section className="bg-gray-50/50 py-14 sm:py-20 px-4 border-b border-gray-100">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">

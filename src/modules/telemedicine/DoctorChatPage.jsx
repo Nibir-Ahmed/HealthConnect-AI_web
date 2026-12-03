@@ -11,6 +11,9 @@ import {
   HiOutlineCheckCircle,
   HiOutlineDownload,
   HiOutlineEye,
+  HiOutlineArrowLeft,
+  HiOutlineInformationCircle,
+  HiOutlineX,
 } from 'react-icons/hi';
 import FilePreviewModal from '../../shared/FilePreviewModal';
 import { getPersistentDataUrl, downloadAttachment } from '../../shared/fileUtils';
@@ -27,6 +30,8 @@ const DoctorChatPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [inputText, setInputText] = useState('');
   const [previewFile, setPreviewFile] = useState(null);
+  const [mobileShowThread, setMobileShowThread] = useState(Boolean(id));
+  const [mobileInfoOpen, setMobileInfoOpen] = useState(false);
   const messagesEndRef = useRef(null);
 
   // Load doctor profile reactively
@@ -204,9 +209,13 @@ const DoctorChatPage = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto h-[calc(100vh-8rem)] flex bg-white rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden">
+    <div className="max-w-6xl mx-auto h-[calc(100dvh-10.5rem)] md:h-[calc(100vh-8rem)] flex bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-sm overflow-hidden">
       {/* Left Sidebar: Patient Threads */}
-      <div className="w-72 border-r border-gray-100 flex flex-col shrink-0 hidden md:flex bg-white">
+      <div
+        className={`${
+          mobileShowThread ? 'hidden md:flex' : 'flex'
+        } w-full md:w-72 border-r border-gray-100 flex-col shrink-0 bg-white`}
+      >
         <div className="p-4 pb-3 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-extrabold text-gray-900 text-xl tracking-tight">Chats</h2>
@@ -250,7 +259,10 @@ const DoctorChatPage = () => {
                 <button
                   key={thread.key}
                   type="button"
-                  onClick={() => setActiveAppointment(thread.primaryAppointment)}
+                  onClick={() => {
+                    setActiveAppointment(thread.primaryAppointment);
+                    setMobileShowThread(true);
+                  }}
                   className={`w-full p-2.5 rounded-2xl text-left transition-all flex items-center gap-3 cursor-pointer ${
                     isSelected ? 'bg-[#E7F3FF]/70' : 'hover:bg-gray-100/80'
                   }`}
@@ -292,17 +304,29 @@ const DoctorChatPage = () => {
       </div>
 
       {/* Main Messenger Stream */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white">
+      <div
+        className={`${
+          mobileShowThread ? 'flex' : 'hidden md:flex'
+        } flex-1 flex-col min-w-0 bg-white`}
+      >
         {activeThread ? (
           <>
             {/* Top Messenger Header */}
-            <div className="h-16 px-5 border-b border-gray-100 flex items-center justify-between shrink-0 bg-white/95 backdrop-blur-xs">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="h-16 px-3 sm:px-5 border-b border-gray-100 flex items-center justify-between gap-2 shrink-0 bg-white/95 backdrop-blur-xs">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileShowThread(false)}
+                  aria-label="Back to patients list"
+                  className="md:hidden p-2 -ml-1 rounded-xl text-gray-600 hover:bg-gray-100 cursor-pointer shrink-0"
+                >
+                  <HiOutlineArrowLeft className="w-5 h-5" />
+                </button>
                 <div className="shrink-0">
                   <img
                     src={activeThread.patientAvatar}
                     alt={activeThread.patientName}
-                    className="w-10 h-10 rounded-full object-cover border border-gray-100"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-gray-100"
                   />
                 </div>
                 <div className="min-w-0">
@@ -315,12 +339,23 @@ const DoctorChatPage = () => {
                 </div>
               </div>
 
-              <Link
-                to={`/doctor/prescriptions?appointmentId=${activeThread.primaryAppointment.id}`}
-                className="px-4 py-1.5 rounded-full bg-[#0084FF] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-xs"
-              >
-                Write Rx
-              </Link>
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileInfoOpen(true)}
+                  aria-label="View patient profile and shared files"
+                  title="Patient Info & Shared Files"
+                  className="lg:hidden p-2 rounded-full text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                >
+                  <HiOutlineInformationCircle className="w-5 h-5" />
+                </button>
+                <Link
+                  to={`/doctor/prescriptions?appointmentId=${activeThread.primaryAppointment.id}`}
+                  className="px-3 sm:px-4 py-1.5 rounded-full bg-[#0084FF] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-xs whitespace-nowrap"
+                >
+                  Write Rx
+                </Link>
+              </div>
             </div>
 
             {/* Message Stream */}
@@ -579,6 +614,113 @@ const DoctorChatPage = () => {
           </div>
         </div>
       )}
+      {/* Mobile/Tablet Patient Info & Shared Vault Sheet */}
+      {mobileInfoOpen && activeThread && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={() => setMobileInfoOpen(false)}
+        >
+          <div
+            className="bg-white rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md max-h-[82vh] overflow-y-auto p-5 space-y-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+              <h4 className="font-bold text-gray-900 text-sm">
+                {activeThread.patientName} — Medical Profile & Vault
+              </h4>
+              <button
+                type="button"
+                onClick={() => setMobileInfoOpen(false)}
+                aria-label="Close patient info"
+                className="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
+              >
+                <HiOutlineX className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="bg-gray-50 rounded-2xl p-4 border border-gray-200 space-y-2.5 text-xs">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-500">Blood Group</span>
+                <span className="font-extrabold text-red-600 px-2 py-0.5 rounded-md bg-red-50">
+                  {patientUser?.bloodGroup || 'Not set'}
+                </span>
+              </div>
+              <div className="border-t border-gray-200/70 pt-2">
+                <span className="text-gray-500 block mb-1">Known Allergies:</span>
+                <div className="flex flex-wrap gap-1">
+                  {patientUser?.allergies?.length > 0 ? (
+                    patientUser.allergies.map((allg, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-0.5 rounded-md bg-red-50 text-red-700 text-[10px] font-bold"
+                      >
+                        {allg}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-[11px] text-gray-400">None reported</span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2">
+                Shared Media & Vault ({patientRecords.length})
+              </h4>
+              <div className="space-y-2">
+                {patientRecords.length === 0 ? (
+                  <p className="text-xs text-gray-400 bg-gray-50 p-4 rounded-2xl border border-gray-200 text-center">
+                    No records shared yet.
+                  </p>
+                ) : (
+                  patientRecords.map((rec) => (
+                    <div
+                      key={rec.id}
+                      onClick={() => {
+                        setMobileInfoOpen(false);
+                        setPreviewFile(rec);
+                      }}
+                      className="p-3 bg-white rounded-2xl border border-gray-200 hover:border-teal-300 text-xs shadow-xs flex items-center justify-between gap-2 cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-bold text-gray-900 truncate">{rec.title}</p>
+                        <p className="text-[10px] text-gray-400">
+                          {rec.category} • {rec.date}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileInfoOpen(false);
+                            setPreviewFile(rec);
+                          }}
+                          title="View file"
+                          aria-label={`View ${rec.title}`}
+                          className="p-1.5 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer"
+                        >
+                          <HiOutlineEye className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => downloadAttachment(rec)}
+                          title="Download file"
+                          aria-label={`Download ${rec.title}`}
+                          className="p-1.5 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer"
+                        >
+                          <HiOutlineDownload className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <FilePreviewModal file={previewFile} onClose={() => setPreviewFile(null)} />
     </div>
   );

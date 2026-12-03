@@ -207,10 +207,10 @@ const DiagnosisPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto flex flex-col h-[calc(100vh-8rem)]">
+    <div className="max-w-4xl mx-auto flex flex-col h-[calc(100dvh-10.5rem)] md:h-[calc(100vh-8rem)]">
       {/* Pinned Emergency Banner */}
       {emergencyActive && (
-        <div className="mb-4 p-4 rounded-2xl bg-red-600 text-white shadow-lg flex items-center justify-between gap-4">
+        <div className="mb-3 sm:mb-4 p-3.5 sm:p-4 rounded-2xl bg-red-600 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
               <HiOutlineExclamation className="w-6 h-6 text-white" />

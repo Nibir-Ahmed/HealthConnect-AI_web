@@ -73,13 +73,13 @@ const DoctorAppointmentsPage = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-gray-100 pb-2">
+      <div className="flex items-center gap-2 border-b border-gray-100 pb-2 overflow-x-auto scrollbar-none">
         {['upcoming', 'completed', 'cancelled'].map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
+            className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === tab
                 ? 'bg-primary/10 text-primary'
                 : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'

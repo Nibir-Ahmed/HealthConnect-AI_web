@@ -67,35 +67,35 @@ const Login = () => {
 
             {/* Main Login Split Section */}
             <main className="flex-1 flex flex-col md:flex-row border-b border-gray-100">
-                {/* Left Banner Panel */}
+                {/* Left Banner Panel (Compact ~150px hero on mobile) */}
                 <div
-                    className="relative md:w-1/2 min-h-[440px] md:min-h-[640px] flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-cover bg-center text-white rounded-3xl overflow-hidden shadow-lg my-6 md:my-8 mx-6 md:mr-0 md:ml-12"
+                    className="relative md:w-1/2 min-h-[148px] md:min-h-[640px] flex flex-col justify-between p-5 sm:p-10 lg:p-16 bg-cover bg-center text-white rounded-2xl md:rounded-3xl overflow-hidden shadow-md md:shadow-lg mt-4 mb-2 md:my-8 mx-4 md:mr-0 md:ml-12"
                     style={{ backgroundImage: `url(${sidePanelImg})` }}
                 >
 
                     {/* Soft dark teal overlay for contrast */}
-                    <div className="absolute inset-0 bg-emerald-950/40 backdrop-brightness-90" />
+                    <div className="absolute inset-0 bg-emerald-950/45 backdrop-brightness-90" />
 
                     {/* Main Pitch */}
-                    <div className="relative z-10 max-w-md my-auto py-10">
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4">
-                            Healthcare, <br />
+                    <div className="relative z-10 max-w-md my-auto py-2 md:py-10">
+                        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-1.5 md:mb-4">
+                            Healthcare, <br className="hidden md:inline" />
                             made easy.
                         </h2>
-                        <p className="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
+                        <p className="text-emerald-50/90 text-xs sm:text-base leading-relaxed">
                             Check your symptoms, book a doctor, and keep all your
                             reports in one secure place.
                         </p>
                     </div>
 
-                    {/* Disclaimer Note */}
-                    <div className="relative z-10 text-xs text-emerald-100/80 pt-4">
+                    {/* Disclaimer Note (desktop only; also in footer) */}
+                    <div className="hidden md:block relative z-10 text-xs text-emerald-100/80 pt-4">
                         All data is encrypted and stored securely. HealthConnect AI is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.
                     </div>
                 </div>
 
                 {/* Right Form Panel */}
-                <div className="md:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-gray-50/30">
+                <div className="md:w-1/2 flex items-center justify-center px-4 py-5 sm:p-12 lg:p-16 bg-gray-50/30">
                     <div className="w-full max-w-md">
                         {/* Welcome Heading */}
                         <div className="mb-6">

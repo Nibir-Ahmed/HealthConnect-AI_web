@@ -17,6 +17,7 @@ import {
   HiOutlineCog,
   HiOutlineExclamationCircle,
   HiOutlineLogout,
+  HiOutlineX,
 } from 'react-icons/hi';
 import { resolveAvatar } from './avatar';
 
@@ -49,7 +50,7 @@ const NAV_CONFIG = {
   ],
 };
 
-const Sidebar = () => {
+const Sidebar = ({ mobileOpen = false, onClose = () => {} }) => {
   const { user, role, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -57,16 +58,18 @@ const Sidebar = () => {
   const navItems = NAV_CONFIG[currentRole] || NAV_CONFIG.patient;
 
   const handleLogout = () => {
+    onClose();
     logout();
     navigate('/login');
   };
 
-  return (
-    <aside className="w-64 bg-white border-r border-gray-100 flex flex-col shrink-0 min-h-screen">
+  const renderSidebarBody = (isMobileDrawer = false) => (
+    <>
       {/* Brand Header with clickable Home link and non-overlapping role badge */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-gray-100">
+      <div className="h-16 flex items-center justify-between px-4 border-b border-gray-100 shrink-0">
         <Link
           to="/"
+          onClick={isMobileDrawer ? onClose : undefined}
           className="flex items-center gap-2.5 no-underline hover:opacity-85 transition-opacity min-w-0"
           title="Return to HealthConnect AI Home"
         >
@@ -79,9 +82,21 @@ const Sidebar = () => {
             HealthConnect AI
           </span>
         </Link>
-        <span className="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#2A9D8F] shrink-0 border border-teal-200 ml-2">
-          {currentRole}
-        </span>
+        <div className="flex items-center gap-1.5 shrink-0 ml-2">
+          <span className="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-[#1E7A6E] border border-teal-200">
+            {currentRole}
+          </span>
+          {isMobileDrawer && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation drawer"
+              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-800 hover:bg-gray-100 cursor-pointer"
+            >
+              <HiOutlineX className="w-5 h-5" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Main Navigation */}
@@ -92,6 +107,7 @@ const Sidebar = () => {
             <NavLink
               key={item.to}
               to={item.to}
+              onClick={isMobileDrawer ? onClose : undefined}
               className={({ isActive }) =>
                 `flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
@@ -105,7 +121,7 @@ const Sidebar = () => {
                 <span>{item.label}</span>
               </div>
               {item.badge && (
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#2A9D8F] text-white">
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#1E7A6E] text-white">
                   {item.badge}
                 </span>
               )}
@@ -115,7 +131,7 @@ const Sidebar = () => {
       </nav>
 
       {/* User Session Footer */}
-      <div className="p-3 border-t border-gray-100 flex items-center justify-between">
+      <div className="p-3 border-t border-gray-100 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src={resolveAvatar(user?.avatar, user?.name)}
@@ -131,12 +147,36 @@ const Sidebar = () => {
           type="button"
           onClick={handleLogout}
           title="Sign Out"
-          className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors"
+          aria-label="Sign Out"
+          className="p-2 text-gray-500 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
         >
           <HiOutlineLogout className="w-5 h-5" />
         </button>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Permanent Sidebar */}
+      <aside className="hidden md:flex w-64 bg-white border-r border-gray-100 flex-col shrink-0 min-h-screen">
+        {renderSidebarBody(false)}
+      </aside>
+
+      {/* Mobile Slide-Over Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] bg-white h-full flex flex-col shadow-2xl">
+            {renderSidebarBody(true)}
+          </aside>
+        </div>
+      )}
+    </>
   );
 };
 

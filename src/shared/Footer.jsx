@@ -25,10 +25,10 @@ const Footer = () => {
   return (
     <footer className="bg-gray-50 border-t border-gray-100">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-8 sm:pb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
               <img src={logoIcon} alt="HealthConnect AI" className="h-9 w-9 rounded-full object-cover" />
               <span className="text-lg font-bold text-gray-900">HealthConnect AI</span>
