@@ -8,7 +8,11 @@ import {
   HiOutlineUpload,
   HiOutlineTrash,
   HiOutlinePrinter,
+  HiOutlineEye,
+  HiOutlineDownload,
 } from 'react-icons/hi';
+import FilePreviewModal from '../../shared/FilePreviewModal';
+import { readAndPrepareFile, downloadAttachment } from '../../shared/fileUtils';
 
 const ALLOWED_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
@@ -61,6 +65,8 @@ const HealthVaultPage = () => {
   const [facility, setFacility] = useState('');
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploadError, setUploadError] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+  const [previewRecord, setPreviewRecord] = useState(null);
 
   const activeCategory = searchParams.get('tab') === 'prescriptions' ? 'prescription' : selectedCategory;
 
@@ -107,7 +113,7 @@ const HealthVaultPage = () => {
     setSelectedFile(file);
   };
 
-  const handleUploadSubmit = (e) => {
+  const handleUploadSubmit = async (e) => {
     e.preventDefault();
     setUploadError('');
 
@@ -116,25 +122,38 @@ const HealthVaultPage = () => {
       return;
     }
 
-    const fileUrl = selectedFile ? URL.createObjectURL(selectedFile) : '#';
+    if (!selectedFile) {
+      setUploadError('Please select a PDF, JPEG, or PNG file to upload.');
+      return;
+    }
 
-    db.add('health_records', {
-      patientId: user.id,
-      title: title.trim(),
-      category,
-      date: eventDate,
-      doctorName: doctorName.trim() || undefined,
-      facility: facility.trim() || undefined,
-      fileUrl,
-      fileType: selectedFile ? selectedFile.type : 'application/pdf',
-      fileSize: selectedFile ? selectedFile.size : 524288,
-    });
+    setIsUploading(true);
+    try {
+      const prepared = await readAndPrepareFile(selectedFile);
 
-    setTitle('');
-    setDoctorName('');
-    setFacility('');
-    setSelectedFile(null);
-    setShowUploadModal(false);
+      await db.addAsync('health_records', {
+        patientId: user.id,
+        title: title.trim(),
+        category,
+        date: eventDate,
+        doctorName: doctorName.trim() || undefined,
+        facility: facility.trim() || undefined,
+        fileData: prepared.fileData,
+        fileName: prepared.fileName,
+        fileType: prepared.fileType,
+        fileSize: prepared.fileSize,
+      });
+
+      setTitle('');
+      setDoctorName('');
+      setFacility('');
+      setSelectedFile(null);
+      setShowUploadModal(false);
+    } catch (err) {
+      setUploadError(err?.message || 'Failed to upload document. Please try a smaller file.');
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const handleDeleteRecord = (id) => {
@@ -272,7 +291,8 @@ const HealthVaultPage = () => {
               {filteredRecords.map((rec) => (
                 <div
                   key={rec.id}
-                  className="bg-white rounded-3xl border border-gray-100 p-5 shadow-xs hover:border-gray-200 transition-all flex items-start justify-between gap-4"
+                  onClick={() => setPreviewRecord(rec)}
+                  className="bg-white rounded-3xl border border-gray-100 p-5 shadow-xs hover:border-teal-200 hover:shadow-sm transition-all flex items-start justify-between gap-4 cursor-pointer"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-12 h-12 rounded-2xl bg-teal-50 text-primary flex items-center justify-center shrink-0 text-xl">
@@ -281,7 +301,7 @@ const HealthVaultPage = () => {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h3 className="font-bold text-gray-900 text-sm truncate">{rec.title}</h3>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 shrink-0">
                           {rec.category.replace('_', ' ')}
                         </span>
                       </div>
@@ -295,21 +315,44 @@ const HealthVaultPage = () => {
                       )}
                       <p className="text-[10px] text-gray-400 mt-1">
                         {Number(rec.fileSize) > 0
-                          ? `${(Number(rec.fileSize) / (1024 * 1024)).toFixed(2)} MB`
+                          ? rec.fileSize < 1024 * 1024
+                            ? `${Math.max(1, Math.round(Number(rec.fileSize) / 1024))} KB`
+                            : `${(Number(rec.fileSize) / (1024 * 1024)).toFixed(2)} MB`
                           : 'Clinical Record'}{' '}
-                        • {rec.fileType || 'Document'}
+                        • {rec.fileName || rec.fileType || 'Document'}
                       </p>
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteRecord(rec.id)}
-                    className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer shrink-0"
-                    title="Delete document"
-                  >
-                    <HiOutlineTrash className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewRecord(rec)}
+                      className="p-2 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-xl transition-colors cursor-pointer"
+                      title="View document"
+                      aria-label={`View ${rec.title}`}
+                    >
+                      <HiOutlineEye className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => downloadAttachment(rec)}
+                      className="p-2 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-xl transition-colors cursor-pointer"
+                      title="Download document"
+                      aria-label={`Download ${rec.title}`}
+                    >
+                      <HiOutlineDownload className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteRecord(rec.id)}
+                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
+                      title="Delete document"
+                      aria-label={`Delete ${rec.title}`}
+                    >
+                      <HiOutlineTrash className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -324,7 +367,7 @@ const HealthVaultPage = () => {
             <div>
               <h3 className="font-bold text-gray-900 text-lg">Upload Medical Document</h3>
               <p className="text-xs text-gray-500">
-                PDF, PNG, or JPEG files up to 10MB.
+                JPG or PNG images (auto-compressed) or PDF files up to 550 KB.
               </p>
             </div>
 
@@ -431,15 +474,18 @@ const HealthVaultPage = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold shadow-xs cursor-pointer"
+                  disabled={isUploading}
+                  className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
                 >
-                  Save to Vault
+                  {isUploading ? 'Saving...' : 'Save to Vault'}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      <FilePreviewModal file={previewRecord} onClose={() => setPreviewRecord(null)} />
     </div>
   );
 };

@@ -9,7 +9,11 @@ import {
   HiOutlineSearch,
   HiOutlineChatAlt2,
   HiOutlineCheckCircle,
+  HiOutlineDownload,
+  HiOutlineEye,
 } from 'react-icons/hi';
+import FilePreviewModal from '../../shared/FilePreviewModal';
+import { getPersistentDataUrl, downloadAttachment } from '../../shared/fileUtils';
 
 const DoctorChatPage = () => {
   const { id } = useParams();
@@ -22,6 +26,7 @@ const DoctorChatPage = () => {
   const [allMessages, setAllMessages] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [inputText, setInputText] = useState('');
+  const [previewFile, setPreviewFile] = useState(null);
   const messagesEndRef = useRef(null);
 
   // Load doctor profile reactively
@@ -145,15 +150,27 @@ const DoctorChatPage = () => {
       const chatAttachments = (messages || [])
         .filter((m) => m.attachment)
         .map((m) => ({
-          id: m.id,
+          id: m.attachment.recordId || m.id,
           title: m.attachment.title,
           category: m.attachment.category,
           date: m.attachment.date,
+          fileName: m.attachment.fileName || null,
+          fileType: m.attachment.fileType || null,
+          fileSize: m.attachment.fileSize || null,
+          notes: m.attachment.notes || null,
+          fileData: getPersistentDataUrl(m.attachment),
         }));
       const merged = [...recs];
       for (const att of chatAttachments) {
-        if (!merged.some((r) => r.title === att.title && r.date === att.date)) {
+        const existingIdx = merged.findIndex(
+          (r) =>
+            (att.id && r.id === att.id) ||
+            (r.title === att.title && r.date === att.date)
+        );
+        if (existingIdx === -1) {
           merged.push(att);
+        } else if (!getPersistentDataUrl(merged[existingIdx]) && att.fileData) {
+          merged[existingIdx] = { ...merged[existingIdx], ...att };
         }
       }
       setPatientRecords(merged);
@@ -382,19 +399,46 @@ const DoctorChatPage = () => {
                           {/* Shared Document Attachment */}
                           {msg.attachment && (
                             <div
-                              className={`mt-1.5 p-2.5 rounded-xl border flex items-center gap-2.5 ${
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => setPreviewFile(msg.attachment)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setPreviewFile(msg.attachment);
+                                }
+                              }}
+                              className={`mt-1.5 p-2.5 rounded-xl border flex items-center justify-between gap-2.5 cursor-pointer transition-opacity hover:opacity-90 ${
                                 isSelf
                                   ? 'bg-white/15 border-white/25 text-white'
                                   : 'bg-white border-gray-200 text-gray-900'
                               }`}
                             >
-                              <HiOutlineDocumentText className="w-6 h-6 shrink-0 text-[#0084FF]" />
-                              <div className="min-w-0">
-                                <p className="font-bold truncate text-xs">{msg.attachment.title}</p>
-                                <p className="text-[10px] opacity-85">
-                                  {msg.attachment.category} • {msg.attachment.date}
-                                </p>
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <HiOutlineDocumentText className="w-6 h-6 shrink-0 text-[#0084FF]" />
+                                <div className="min-w-0">
+                                  <p className="font-bold truncate text-xs">{msg.attachment.title}</p>
+                                  <p className="text-[10px] opacity-85">
+                                    {msg.attachment.category} • {msg.attachment.date} • Click to view
+                                  </p>
+                                </div>
                               </div>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  downloadAttachment(msg.attachment);
+                                }}
+                                title="Download file"
+                                aria-label={`Download ${msg.attachment.title}`}
+                                className={`p-1.5 rounded-lg shrink-0 cursor-pointer ${
+                                  isSelf
+                                    ? 'hover:bg-white/20 text-white'
+                                    : 'hover:bg-gray-100 text-gray-600'
+                                }`}
+                              >
+                                <HiOutlineDownload className="w-4 h-4" />
+                              </button>
                             </div>
                           )}
                         </div>
@@ -499,12 +543,35 @@ const DoctorChatPage = () => {
                 patientRecords.map((rec) => (
                   <div
                     key={rec.id}
-                    className="p-3 bg-white rounded-2xl border border-gray-200 text-xs shadow-xs space-y-1"
+                    onClick={() => setPreviewFile(rec)}
+                    className="p-3 bg-white rounded-2xl border border-gray-200 hover:border-teal-300 hover:shadow-sm transition-all text-xs shadow-xs flex items-center justify-between gap-2 cursor-pointer"
                   >
-                    <p className="font-bold text-gray-900 truncate">{rec.title}</p>
-                    <p className="text-[10px] text-gray-400">
-                      {rec.category} • {rec.date}
-                    </p>
+                    <div className="min-w-0">
+                      <p className="font-bold text-gray-900 truncate">{rec.title}</p>
+                      <p className="text-[10px] text-gray-400">
+                        {rec.category} • {rec.date}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewFile(rec)}
+                        title="View file"
+                        aria-label={`View ${rec.title}`}
+                        className="p-1.5 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer"
+                      >
+                        <HiOutlineEye className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadAttachment(rec)}
+                        title="Download file"
+                        aria-label={`Download ${rec.title}`}
+                        className="p-1.5 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer"
+                      >
+                        <HiOutlineDownload className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 ))
               )}
@@ -512,6 +579,7 @@ const DoctorChatPage = () => {
           </div>
         </div>
       )}
+      <FilePreviewModal file={previewFile} onClose={() => setPreviewFile(null)} />
     </div>
   );
 };

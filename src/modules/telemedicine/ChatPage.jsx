@@ -12,7 +12,10 @@ import {
   HiOutlineX,
   HiOutlineChatAlt2,
   HiOutlineCheckCircle,
+  HiOutlineDownload,
 } from 'react-icons/hi';
+import FilePreviewModal from '../../shared/FilePreviewModal';
+import { getPersistentDataUrl, downloadAttachment } from '../../shared/fileUtils';
 
 const ChatPage = () => {
   const { id } = useParams();
@@ -25,6 +28,7 @@ const ChatPage = () => {
   const [vaultModalOpen, setVaultModalOpen] = useState(false);
   const [userRecords, setUserRecords] = useState([]);
   const [doctors, setDoctors] = useState([]);
+  const [previewFile, setPreviewFile] = useState(null);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -157,9 +161,15 @@ const ChatPage = () => {
 
   const handleAttachRecord = (record) => {
     handleSendMessage({
+      recordId: record.id,
       title: record.title,
       category: record.category,
       date: record.date,
+      fileName: record.fileName || null,
+      fileType: record.fileType || null,
+      fileSize: record.fileSize || null,
+      notes: record.notes || null,
+      fileData: getPersistentDataUrl(record),
     });
     setVaultModalOpen(false);
   };
@@ -366,19 +376,46 @@ const ChatPage = () => {
                           {/* Attachment Card */}
                           {msg.attachment && (
                             <div
-                              className={`mt-1.5 p-2.5 rounded-xl border flex items-center gap-2.5 ${
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => setPreviewFile(msg.attachment)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setPreviewFile(msg.attachment);
+                                }
+                              }}
+                              className={`mt-1.5 p-2.5 rounded-xl border flex items-center justify-between gap-2.5 cursor-pointer transition-opacity hover:opacity-90 ${
                                 isSelf
                                   ? 'bg-white/15 border-white/25 text-white'
                                   : 'bg-white border-gray-200 text-gray-900'
                               }`}
                             >
-                              <HiOutlineDocumentText className="w-6 h-6 shrink-0" />
-                              <div className="min-w-0">
-                                <p className="font-bold truncate text-xs">{msg.attachment.title}</p>
-                                <p className="text-[10px] opacity-85">
-                                  {msg.attachment.category} • {msg.attachment.date}
-                                </p>
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <HiOutlineDocumentText className="w-6 h-6 shrink-0" />
+                                <div className="min-w-0">
+                                  <p className="font-bold truncate text-xs">{msg.attachment.title}</p>
+                                  <p className="text-[10px] opacity-85">
+                                    {msg.attachment.category} • {msg.attachment.date} • Click to view
+                                  </p>
+                                </div>
                               </div>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  downloadAttachment(msg.attachment);
+                                }}
+                                title="Download file"
+                                aria-label={`Download ${msg.attachment.title}`}
+                                className={`p-1.5 rounded-lg shrink-0 cursor-pointer ${
+                                  isSelf
+                                    ? 'hover:bg-white/20 text-white'
+                                    : 'hover:bg-gray-100 text-gray-600'
+                                }`}
+                              >
+                                <HiOutlineDownload className="w-4 h-4" />
+                              </button>
                             </div>
                           )}
                         </div>
@@ -499,6 +536,7 @@ const ChatPage = () => {
           </div>
         </div>
       )}
+      <FilePreviewModal file={previewFile} onClose={() => setPreviewFile(null)} />
     </div>
   );
 };
